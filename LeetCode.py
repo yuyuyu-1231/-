@@ -2000,3 +2000,44 @@ class Solution:
             if len(st) < k:
                 st.append(x)
         return st
+
+#岛屿数量
+class Solution:
+    def numIslands(self, grid: List[List[str]]) -> int:
+        n, m = len(grid), len(grid[0])
+
+        def dfs(i: int, j: int) -> None:
+            if i < 0 or i >= n or j < 0 or j >= m or grid[i][j] != "1":
+                return
+            grid[i][j] = "0"
+            dfs(i, j - 1)
+            dfs(i, j + 1)
+            dfs(i - 1, j)
+            dfs(i + 1, j)
+
+        ans = 0
+        for i, x in enumerate(grid):
+            for j, d in enumerate(x):
+                if d == "1":
+                    dfs(i, j)
+                    ans += 1
+        return ans
+#岛屿最大面积
+class Solution:
+    def maxAreaOfIsland(self, grid: list[list[int]]) -> int:
+        n, m = len(grid), len(grid[0])
+
+        def dfs(i: int, j: int) -> int:
+            area = 1
+            grid[i][j] = 0
+            for x, y in (i, j - 1), (i, j + 1), (i - 1, j), (i + 1, j):
+                if 0 <= x < n and 0 <= y < m and grid[x][y]:
+                    area += dfs(x, y)
+            return area
+
+        ans = 0
+        for i, x in enumerate(grid):
+            for j, c in enumerate(x):
+                if c:
+                    ans = max(ans, dfs(i, j))
+        return ans
