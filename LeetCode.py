@@ -2041,3 +2041,45 @@ class Solution:
                 if c:
                     ans = max(ans, dfs(i, j))
         return ans
+#水域大小
+class Solution:
+    def pondSizes(self, land: List[List[int]]) -> List[int]:
+        m, n = len(land), len(land[0])
+
+        def dfs(x: int, y: int) -> int:
+            cnt0 = 1
+            land[x][y] = 1
+
+            for i in range(x - 1, x + 2):
+                for j in range(y - 1, y + 2):
+                    if 0 <= i < m and 0 <= j < n and land[i][j] == 0:
+                        cnt0 += dfs(i, j)
+            return cnt0
+
+        ans = []
+        for i, x in enumerate(land):
+            for j, c in enumerate(x):
+                if c == 0:
+                    ans.append(dfs(i, j))
+        ans.sort()
+        return ans
+
+#岛屿数量
+class Solution:
+    def islandPerimeter(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+        ans = 0
+        for i, row in enumerate(grid):
+            for j, x in enumerate(row):
+                if x == 0:
+                    continue
+                if i == 0 or grid[i - 1][j] == 0:  # 上：出界或者是水
+                    ans += 1
+                if i == m - 1 or grid[i + 1][j] == 0:  # 下：出界或者是水
+                    ans += 1
+                if j == 0 or row[j - 1] == 0:  # 左：出界或者是水
+                    ans += 1
+                if j == n - 1 or row[j + 1] == 0:  # 右：出界或者是水
+                    ans += 1
+        return ans
+
