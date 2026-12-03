@@ -2083,3 +2083,26 @@ class Solution:
                     ans += 1
         return ans
 
+#迷宫中离入口最近的出口
+class Solution:
+    def nearestExit(self, maze: List[List[str]], entrance: List[int]) -> int:
+        m ,n = len(maze) , len(maze[0])
+        vis = [[False]*n for _ in range(m)]
+        sx , sy = entrance
+        vis[sx][sy] = True
+        q = [(sx,sy)]
+
+        ans = 1
+        while q:
+            tmp = q
+            q = []
+            for i,j in tmp:
+                for x,y in (i,j-1),(i,j+1) ,(i-1,j) ,(i+1,j):
+                    if 0<= x<m and 0<= y< n and maze[x][y] == "." and not vis[x][y]:
+                        if x == 0 or x == m-1 or y ==0 or y == n-1:
+                            return ans
+                        q.append((x,y))
+                        vis[x][y] = True
+
+            ans += 1
+        return -1
