@@ -2128,3 +2128,29 @@ class Solution:
                             q.append((x, y))
             ans += 1
         return -1
+
+#腐烂的橘子
+class Solution:
+    def orangesRotting(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+        fresh = 0
+        q = []
+        for i, x in enumerate(grid):
+            for j, num in enumerate(x):
+                if num == 2:
+                    q.append((i, j))
+                elif num == 1:
+                    fresh += 1
+        ans = 0
+        while q and fresh:
+            ans += 1
+            tmp = q
+            q = []
+            for x, y in tmp:
+                for i, j in (x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y):
+                    if 0 <= i < m and 0 <= j < n and grid[i][j] == 1:
+                        fresh -= 1
+                        grid[i][j] = 2
+                        q.append((i, j))
+
+        return -1 if fresh else ans
