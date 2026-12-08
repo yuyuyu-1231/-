@@ -2199,4 +2199,74 @@ class Solution:
                     heappush(h, (new_dis, y))
         mx = max(dis)
         return mx if mx < inf else -1
+#并查集
+
+class UnionFind:
+    def __init__(self):
+        """
+        记录每个节点的父节点
+        """
+        self.father = {}
+
+    def find(self, x):
+        """
+        查找根节点
+        路径压缩
+        """
+        root = x
+
+        while self.father[root] != None:
+            root = self.father[root]
+
+        # 路径压缩
+        while x != root:
+            original_father = self.father[x]
+            self.father[x] = root
+            x = original_father
+
+        return root
+
+    def merge(self, x, y, val):
+        """
+        合并两个节点
+        """
+        root_x, root_y = self.find(x), self.find(y)
+
+        if root_x != root_y:
+            self.father[root_x] = root_y
+
+    def is_connected(self, x, y):
+        """
+        判断两节点是否相连
+        """
+        return self.find(x) == self.find(y)
+
+    def add(self, x):
+        """
+        添加新节点
+        """
+        if x not in self.father:
+            self.father[x] = None
+
+#省份数量
+class Solution:
+    def findCircleNum(self, isConnected: list[list[int]]) -> int:
+        n = len(isConnected)
+        parent = list(range(n))  
+
+        def find(x):
+            while parent[x] != x:  # 一路爬到根
+                parent[x] = parent[parent[x]]  # 路径减半，顺手把路压平
+                x = parent[x]
+            return x
+
+        count = n  # 初始假设 n 个城市各自一个省
+        for i in range(n):
+            for j in range(i + 1, n):
+                if isConnected[i][j] == 1:
+                    ri, rj = find(i), find(j)
+                    if ri != rj:  # 本来不连通才合并，否则会重复减 count
+                        parent[ri] = rj
+                        count -= 1
+        return count
 
