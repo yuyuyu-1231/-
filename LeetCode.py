@@ -2252,7 +2252,7 @@ class UnionFind:
 class Solution:
     def findCircleNum(self, isConnected: list[list[int]]) -> int:
         n = len(isConnected)
-        parent = list(range(n))  
+        parent = list(range(n))
 
         def find(x):
             while parent[x] != x:  # 一路爬到根
