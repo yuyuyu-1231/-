@@ -2270,3 +2270,24 @@ class Solution:
                         count -= 1
         return count
 
+#所有可能的路径
+class Solution:
+    def allPathsSourceTarget(self, graph: list[list[int]]) -> list[list[int]]:
+        result = []
+        path = []
+        n = len(graph)
+
+        # x：目前遍历的节点
+        def DFS(graph, x):
+            if x == n - 1:
+                result.append(path[:])
+                return
+
+            for i in range(len(graph[x])):
+                path.append(graph[x][i])
+                DFS(graph, graph[x][i])
+                path.pop()
+
+        path.append(0)
+        DFS(graph, 0)
+        return result
